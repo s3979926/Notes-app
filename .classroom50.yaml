@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "cosc2759-2026-semester2"
+assignment: "assignment-1"
+owner:
+  username: "Dawii1201"
+  id: 206153713
+  accepted_at: "2026-08-13T12:14:44Z"
+source:
+  owner: "rmit-computing-technologies"
+  owner_id: 82038963
+  repo: "cosc2759-2026-assignment-1"
+  branch: "main"
