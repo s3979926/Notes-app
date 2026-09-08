@@ -3,7 +3,7 @@ Analysis of the Problem
 The purpose of this assignment is to implement a Continuous Integration pipeline for the Notes application. The pipeline needs to automatically validate changes before they are merged into the main branch.
 
 Without automated Continuous Integration, developers would need to manually run linting and tests every time the code is changed. This increases the risk of incorrect or inconsistent code being merged into the repository.
-
+GitHub Flow is followed by developing the CI implementation on the feature/ci-setup branch and using a Pull Request to merge the completed work into main. This allows the CI pipeline to validate the changes before they are integrated.
 The CI pipeline therefore needs to automatically perform static code analysis, unit testing, code coverage, integration testing and end to end testing.
 
 The application also requires MongoDB for integration testing and Playwright for browser-based end to end testing. The E2E tests are used to check that the application works correctly from a user's perspective across Chromium, Firefox and WebKit.
@@ -23,4 +23,3 @@ The workflow is designed so that a failure in any required linting or testing st
 
 A deployable .tar.gz artifact is generated only when the workflow runs from a push to the main branch. This ensures that the deployable artifact is created from the integrated main branch rather than from an unfinished feature branch.
 
-GitHub Flow is followed by developing the CI implementation on the feature/ci-setup branch and using a Pull Request to merge the completed work into main. This allows the CI pipeline to validate the changes before they are integrated.
