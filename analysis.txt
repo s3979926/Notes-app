@@ -1,1 +1,25 @@
-hello
+Analysis of the Problem
+
+The purpose of this assignment is to implement a Continuous Integration pipeline for the Notes application.The pipeline needs to automatically validate changes before they are merged into the main branch.
+
+Without automated Continuous Integration, developers would need to manually run linting and tests each time code is changed. 
+This increases the risk of defective or inconsistent code being merged into the repository. 
+The CI pipeline therefore needs to automatically perform static code analysis, unit testing, code coverage, integration testing and end to end testing.
+
+The application also requires MongoDB for integration testing and Playwright for browser-based end to end testing. The E2E tests must confirm that the application works from a user's perspective across Chromium, Firefox and WebKit.
+Another requirement is to generate a deployable artifact after the application has successfully passed the required CI checks. The development process must also follow GitHub Flow by making changes on feature branches and merging them into main through Pull Requests.
+
+
+
+Explanation and Justification of the Solution
+The solution uses GitHub Actions with the workflow defined in .github/workflows/ci-pipeline.yml.
+
+The workflow is triggered when code is pushed to a branch and when a Pull Request targeting main is created or updated. It installs the required Node.js dependencies and then runs ESLint for static code analysis, Jest unit tests with code coverage, integration tests, and Playwright end to end tests.
+
+Playwright installs the required browsers and executes the E2E test using Chromium, Firefox and WebKit. The application is started during the E2E stage so Playwright can interact with it through localhost:3000. If an E2E test fails, diagnostic files are uploaded to assist with troubleshooting.
+
+The workflow is designed so that a failure in any required linting or testing stage causes the GitHub Actions run to fail. This prevents unsuccessful changes from appearing as a valid CI result.
+
+A deployable .tar.gz artifact is generated only when the workflow runs from a push to the main branch. This ensures that deployment artifacts are created from the integrated main branch rather than from unfinished feature branches.
+
+GitHub Flow is followed by developing the CI implementation on the feature/ci-setup branch and using a Pull Request to merge the completed work into main. This allows the CI pipeline to validate the changes before they are integrated.
