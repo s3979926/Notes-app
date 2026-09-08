@@ -1,25 +1,36 @@
-Analysis of the Problem
+*** Analysis of the Problem
 
-The purpose of this assignment is to implement a Continuous Integration pipeline for the Notes application. The pipeline needs to automatically validate changes before they are merged into the main branch.
+The purpose of this assignment is to implement a Continuous Integration (CI) pipeline for the Notes application. The pipeline is intended to automatically validate changes before they are integrated into the main branch.
 
-Without automated Continuous Integration, developers would need to manually run linting and tests every time the code is changed. This increases the risk of incorrect or inconsistent code being merged into the repository.
-GitHub Flow is followed by developing the CI implementation on the feature/ci-setup branch and using a Pull Request to merge the completed work into main. This allows the CI pipeline to validate the changes before they are integrated.
-The CI pipeline therefore needs to automatically perform static code analysis, unit testing, code coverage, integration testing and end to end testing.
+Without automated CI, developers would need to manually perform checks such as static code analysis and testing whenever the application changes. This creates a greater risk of defects, inconsistent code quality, or untested changes being merged into the repository.
 
-The application also requires MongoDB for integration testing and Playwright for browser-based end to end testing. The E2E tests are used to check that the application works correctly from a user's perspective across Chromium, Firefox and WebKit.
+GitHub Flow is used as the development workflow. CI related changes are developed on feature branches, such as feature/ci-setup, and are integrated into main through Pull Requests. This allows automated checks to be performed before changes are merged and keeps the main branch in a validated state.
 
-Another requirement is to generate a deployable artifact after the application has successfully passed the required CI checks. The development process must also follow GitHub Flow by developing changes on feature branches and merging them into main through Pull Requests.
+The CI solution validates the application at several levels. Static code analysis is used to identify code-quality and syntax issues. Unit tests validate individual parts of the application in isolation, while code coverage provides a measurable indication of how much of the code is exercised by the tests. Integration tests verify that application components interact correctly with MongoDB.
+
+End-to-end testing is performed using Playwright to validate the application from a user's perspective. These tests interact with the running Notes application through a web browser and verify behaviour across Chromium, Firefox and WebKit.
+
+The solution must also produce a deployable artifact after the required checks have completed successfully. Producing an artifact provides a consistent packaged version of the application that could later be used by a deployment process.
 
 
-Explanation and Justification of the Solution
+*** Explanation and Justification of the Solution
 
-The solution uses GitHub Actions with the workflow defined in .github/workflows/ci-pipeline.yml.
+The CI solution is implemented using GitHub Actions, with the workflow defined in .github/workflows/ci-pipeline.yml. GitHub Actions was selected because it integrates directly with the GitHub repository and can automatically execute CI checks in response to repository events.
 
-The workflow is triggered when code is pushed to a branch and when a Pull Request targeting main is created or updated. It installs the required Node.js dependencies and then runs ESLint for static code analysis, Jest unit tests with code coverage, integration tests, and Playwright end to end tests.
+The workflow is triggered by the branch and Pull Request events configured in ci-pipeline.yml. Pull Request execution is particularly important because it allows proposed changes to be validated before they are merged into main.
 
-Playwright installs the required browsers and runs the E2E test using Chromium, Firefox and WebKit. During the E2E stage, the Notes application is started so that Playwright can interact with it through localhost:3000. If an E2E test fails, diagnostic files are uploaded to help investigate the problem.
+The workflow first installs the Node.js dependencies required by the application. ESLint is then used for static code analysis so that code-quality problems can cause the CI run to fail rather than being silently introduced into the repository.
 
-The workflow is designed so that a failure in any required linting or testing stage causes the GitHub Actions run to fail. This makes it easier to identify problems before the changes are merged.
+Jest is used to execute the unit tests and collect code coverage. Unit testing provides fast validation of individual pieces of application logic, while coverage reporting helps identify code that is not being exercised by the test suite.
 
-A deployable .tar.gz artifact is generated only when the workflow runs from a push to the main branch. This ensures that the deployable artifact is created from the integrated main branch rather than from an unfinished feature branch.
+Integration testing is used to verify that the Notes application can interact correctly with MongoDB. This is necessary because successful unit tests alone do not guarantee that the application and database work correctly together.
 
+Playwright is used for end-to-end testing. Before these tests are executed, the required browser environments are installed and the Notes application is started so that Playwright can access it through localhost:3000. Running the tests using different browsers like Firefox and WebKit helps verify that the application's user behaviour is not dependent on a single browser engine.
+
+If an end-to-end test fails, diagnostic output is uploaded as a GitHub Actions artifact. Retaining this information makes failed CI runs easier to investigate without requiring the failure to be reproduced locally.
+
+The workflow is designed so that failure of a required linting or testing stage causes the overall CI run to fail. This prevents unsuccessful validation from appearing as a successful build and provides clear feedback before code is integrated.
+
+After the required validation stages succeed, the application is packaged as a .tar.gz deployable artifact. The deployable artifact is generated only for successful pushes to the main branch. This prevents unfinished feature-branch builds from being treated as deployment candidates and ensures that the artifact represents the integrated and validated version of the application.
+
+Overall, the solution combines automated code-quality checking, multiple levels of testing, artifact generation and GitHub Flow to provide a repeatable CI process for the Notes application.
