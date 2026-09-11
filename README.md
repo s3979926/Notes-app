@@ -1,7 +1,7 @@
 # COSC2759 Assignment 1
 ## Notes App - CI Pipeline
 - Full Name/Names: **Badawi Abdol / Quoc Khanh Ngo**
-- Student ID/IDs: **s4012473 / s3979926*
+- Student ID/IDs: **s4012473 / s3979926**
 
 ## Continuous Integration Pipeline
 
